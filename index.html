@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Generador de Bandas Indie</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #111;
+            color: #eee;
+            text-align: center;
+            padding: 50px;
+        }
+
+        h1 {
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            background: #e91e63;
+            color: white;
+            cursor: pointer;
+        }
+
+        .nombre {
+            margin-top: 30px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Generador de Bandas Indie</h1>
+    <button onclick="generarNombre()">🎸 Generar</button>
+    <div class="nombre" id="resultado"></div>
+
+    <script>
+       const sujetosA = [
+            "Mi primo", "La vecina", "Un caballo", "El intendente", "Una señora", "Tu perro", "Mi tío", "Los astronautas",
+            "El vecino", "El carnicero", "Mi profesora", "El colectivero", "Un pibe", "Una piba", "El cantante", "Mi abuela",
+            "Tu ex", "Un dragón", "El mecánico", "Los amigos", "El panadero", "La hinchada", "Un guitarrista", "Un poeta",
+            "El jardinero", "Una enfermera", "El quiosquero", "La pantera", "Un futbolista", "El intendente", "Un mago", "El diariero",
+            "Un policía", "La banda", "El artista", "Un monstruo", "El marinero", "Un piloto", "Un ladrón", "El bombero",
+            "Mi hermano", "El presidente", "Un payaso", "Una estrella", "El río", "Un linyera", "El chofer", "Una nube",
+            "El profeta", "Un ciclista", "Un ángel", "Un demonio", "Un turista", "Una moto", "El viento", "Los dinosaurios",
+            "Un gato", "Una rata", "El cura", "Un murciélago"
+        ];
+
+        const acciones = [
+                "mató a", "abrazó a", "besó a", "persiguió a", "dibujó a", "quemó a", "saludó a", "soñó con",
+                "escondió a", "robó a", "cantó a", "gritó a", "acarició a", "rompió a", "aplastó a", "miró a",
+                "escribió a", "enterró a", "cuidó a", "perdió a", "olvidó a", "amó a", "odiaba a", "recordó a",
+                "chocó con", "volvió a ver a", "disparó a", "lloró por", "tocó a", "vendió a", "compró a", "alimentó a",
+                "encerró a", "traicionó a", "consoló a", "adoró a", "despertó a", "esquivó a", "destruyó a", "huyó de",
+                "dibujó a", "bailó con", "cantó con", "peleó con", "confesó a", "bautizó a", "descubrió a", "perdió contra",
+                "escondió a", "buscó a", "encontró a", "espiaba a", "insultó a", "transformó a", "acarició a", "robaba a",
+                "quemaba a", "soñaba con", "despedía a", "perseguía a"
+            ];
+
+        const sujetosB = [
+                "un policía", "un delivery", "el portero", "una paloma", "un murciélago", "una moto", "un cura", "la nostalgia",
+                "un caballo", "un perro", "una guitarra", "un tren", "un colectivo", "un avión", "una estación", "un ladrón",
+                "un fantasma", "un poeta", "un bombero", "una estatua", "un ángel", "un demonio", "un payaso", "un dragón",
+                "una estrella", "un coche", "una bicicleta", "un río", "un árbol", "una sombra", "una nube", "un fuego",
+                "una radio", "un televisor", "una calesita", "una bruja", "un mago", "un doctor", "un marciano", "un amigo",
+                "un enemigo", "un marinero", "un futbolista", "un cantante", "un intendente", "un profeta", "un ciclista", "una linterna",
+                "un chancho", "una vaca", "una rata", "un gato", "un conejo", "un tigre", "un lobo", "un dinosaurio",
+                "un profe", "un alumno", "un político", "un satélite"
+            ];
+        const complementos = [
+                "motorizado", "en bicicleta", "eléctrico", "de la plaza", "sin frenos", "de barrio", "en patineta", "triste",
+                "del futuro", "quemado", "misterioso", "feliz", "cuántico", "intergaláctico", "de papel", "de fuego",
+                "digital", "fantasma", "radioactivo", "espacial", "subterráneo", "barato", "hippie", "punk",
+                "quemado", "volador", "transparente", "flotante", "magnético", "poético", "en llamas", "azul",
+                "de feria", "en trance", "glorioso", "ruidoso", "oxidado", "viejo", "del cementerio", "sin rumbo",
+                "de oro", "en oferta", "barroco", "vintage", "clásico", "absurdo", "pintado", "del abismo",
+                "indie", "trágico", "melancólico", "urbano", "grunge", "postmoderno", "sideral", "etéreo",
+                "acústico", "industrial", "del desierto", "anónimo"
+            ];
+
+        function randomItem(arr) {
+            return arr[Math.floor(Math.random() * arr.length)];
+        }
+
+        function generarNombre() {
+            const nombre = `${randomItem(sujetosA)} ${randomItem(acciones)} ${randomItem(sujetosB)} ${randomItem(complementos)}`;
+            document.getElementById("resultado").innerText = nombre;
+        }
+    </script>
+</body>
+
+</html>
